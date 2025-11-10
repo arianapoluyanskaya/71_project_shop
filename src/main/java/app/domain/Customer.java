@@ -1,4 +1,54 @@
 package app.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 public class Customer {
+    private int id;
+    private String name;
+    private boolean active;
+    private final List<Product> products = new ArrayList<>();
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Customer customer = (Customer) o;
+        return id == customer.id && active == customer.active && Objects.equals(name, customer.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, active);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Покупатель: id - %d, имя - %s, активен - %b, лист покупок - %s.",
+                id, name, active, products)
+    }
 }
